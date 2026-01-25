@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+audio-separator[gpu]
+torch
+torchaudio
+numpy
