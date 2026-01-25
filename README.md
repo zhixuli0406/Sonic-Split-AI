@@ -2,6 +2,8 @@
 
 [中文](#中文) | [English](#english)
 
+![SonicSplit AI GUI](assets/shot.png)
+
 <a name="中文"></a>
 ## 🇨🇳 中文
 
