@@ -23,7 +23,7 @@
 
 - Python 3.9+
 - Node.js 16+
-- NVIDIA 显卡（推荐）并安装 CUDA
+- NVIDIA 显卡（推荐）并安装 CUDA，或 Apple Silicon Mac（自动使用 MPS 加速）
 
 ### 安装指南
 
@@ -38,6 +38,12 @@
     pip install -r requirements.txt
     ```
     *注意：如需 GPU 加速，请确保安装了支持 CUDA 的 PyTorch 版本。*
+
+    macOS（Apple Silicon）请改用：
+    ```bash
+    pip install -r requirements-macos.txt
+    ```
+    *`requirements.txt` 中的 `audio-separator[gpu]` 依赖 onnxruntime-gpu，macOS 上没有对应的安装包，会导致安装失败。macOS 版会自动启用 MPS（Apple GPU）和 CoreML 加速，无需额外配置。需要 arm64 原生 Python 3.10+（PyTorch 已不再提供 Intel Mac 安装包）。*
 
 #### 前端 (Frontend)
 
@@ -89,7 +95,7 @@
 
 - Python 3.9+
 - Node.js 16+
-- NVIDIA GPU (Recommended) with CUDA installed
+- NVIDIA GPU (Recommended) with CUDA installed, or an Apple Silicon Mac (uses MPS acceleration automatically)
 
 ### Installation
 
@@ -104,6 +110,12 @@
     pip install -r requirements.txt
     ```
     *Note: For GPU support, ensure you install the CUDA-enabled version of PyTorch.*
+
+    On macOS (Apple Silicon), use this instead:
+    ```bash
+    pip install -r requirements-macos.txt
+    ```
+    *The `audio-separator[gpu]` entry in `requirements.txt` depends on onnxruntime-gpu, which has no macOS wheels and makes the install fail. The macOS variant enables MPS (Apple GPU) and CoreML acceleration automatically. Requires a native arm64 Python 3.10+ (PyTorch no longer ships Intel Mac wheels).*
 
 #### Frontend
 

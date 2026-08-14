@@ -1,0 +1,18 @@
+# Requirements for macOS (Apple Silicon)
+#
+# Differences from requirements.txt:
+# - audio-separator[gpu] depends on onnxruntime-gpu, which has no macOS wheels.
+#   The [cpu] extra installs standard onnxruntime, which enables CoreML
+#   acceleration on Apple Silicon automatically.
+# - audioread is required at runtime by audio-separator but is no longer
+#   pulled in transitively by librosa >= 0.11, so it is listed explicitly.
+# - torch >= 2.3 only ships arm64 wheels for macOS (no Intel/x86_64), and
+#   uses MPS (Apple GPU) acceleration automatically.
+fastapi
+uvicorn
+python-multipart
+audio-separator[cpu]
+audioread
+torch
+torchaudio
+numpy
