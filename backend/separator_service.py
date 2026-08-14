@@ -108,6 +108,13 @@ class SeparatorService:
             if os.path.exists(src_path):
                 shutil.move(src_path, dst_path)
                 final_output_files.append(dst_path)
-                
+
+        # audio_separator's separate() swallows per-file exceptions and returns
+        # an empty list, so an empty result here means the separation failed.
+        if not final_output_files:
+            raise RuntimeError(
+                "Separation produced no output files. Check the backend logs for the underlying error."
+            )
+
         await self._log("Separation completed successfully.")
         return final_output_files
