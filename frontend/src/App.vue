@@ -18,15 +18,15 @@ const results = ref(null);
 const selectedModel = ref('htdemucs_6s');
 const selectedFormat = ref('MP3');
 const ws = ref(null);
-const cudaAvailable = ref(false); 
+const gpuAvailable = ref(false);
 const deviceName = ref('Unknown');
 
 const checkSystemStatus = async () => {
   try {
     const res = await axios.get(`${API_BASE}/system-status`);
-    cudaAvailable.value = res.data.cuda_available;
+    gpuAvailable.value = res.data.gpu_available ?? res.data.cuda_available;
     deviceName.value = res.data.device_name;
-    if (cudaAvailable.value) {
+    if (gpuAvailable.value) {
       logs.value.push(`检测到 GPU 加速: ${deviceName.value}`);
     } else {
       logs.value.push("未检测到 GPU，使用 CPU 模式。");
@@ -122,8 +122,8 @@ const startSeparation = async () => {
         <h1 class="text-2xl font-bold tracking-tight">SonicSplit AI</h1>
       </div>
       <div class="flex items-center gap-2 text-sm text-gray-400 bg-surface px-3 py-1.5 rounded-full border border-gray-700">
-        <Cpu size="16" :class="cudaAvailable ? 'text-green-500' : 'text-gray-500'" />
-        <span>{{ cudaAvailable ? `GPU 加速: ${deviceName}` : 'CPU 模式' }}</span>
+        <Cpu size="16" :class="gpuAvailable ? 'text-green-500' : 'text-gray-500'" />
+        <span>{{ gpuAvailable ? `GPU 加速: ${deviceName}` : 'CPU 模式' }}</span>
       </div>
     </header>
 

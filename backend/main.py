@@ -79,11 +79,19 @@ async def startup_event():
 
 @app.get("/system-status")
 async def get_system_status():
-    """Check system capabilities (CUDA/GPU availability)"""
+    """Check system capabilities (CUDA / Apple MPS GPU availability)"""
     cuda_available = torch.cuda.is_available()
-    device_name = torch.cuda.get_device_name(0) if cuda_available else "CPU"
+    mps_available = torch.backends.mps.is_available()
+    if cuda_available:
+        device_name = torch.cuda.get_device_name(0)
+    elif mps_available:
+        device_name = "Apple Silicon (MPS)"
+    else:
+        device_name = "CPU"
     return {
         "cuda_available": cuda_available,
+        "mps_available": mps_available,
+        "gpu_available": cuda_available or mps_available,
         "device_name": device_name,
         "torch_version": torch.__version__
     }
