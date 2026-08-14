@@ -9,7 +9,7 @@
 # - torch >= 2.3 only ships arm64 wheels for macOS (no Intel/x86_64), and
 #   uses MPS (Apple GPU) acceleration automatically.
 fastapi
-uvicorn
+uvicorn[standard]
 python-multipart
 audio-separator[cpu]
 audioread
